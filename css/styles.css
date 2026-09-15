@@ -98,6 +98,8 @@ a:hover.findme, a:focus.findme {background-color:rgba(0,0,0,0.5)}
 footer a:link, footer a:visited {text-decoration:none; color:skyblue; font-style:normal;}
 footer a:hover, footer a:focus {color:white;}
 
+.footer-btn {break-inside: avoid;}
+
 /* SKIP LINK */
 .skip {
   width: 100%;

@@ -522,6 +522,10 @@ function ffdDesiredSize(prefs) {
     return prefs.sizeMode === "auto" ? 0 : ffdRound(prefs.fontSize);
 }
 
+function ffdPrefSig(prefs) {
+    return prefs.fontFamily + "\n" + prefs.fontStyle + "\n" + String(ffdDesiredSize(prefs));
+}
+
 function ffdSame(info, prefs) {
     return info.family === prefs.fontFamily &&
         info.style === prefs.fontStyle &&
@@ -729,12 +733,21 @@ function ffdApplyEntries(entries, prefs, undoName) {
         app.scriptPreferences.userInteractionLevel = previous;
     }
     var state = ffdStateMap();
+    var prefSig = ffdPrefSig(prefs);
     var n;
     for (n = 0; n < applied.length; n++) {
         var info = ffdReadBox(applied[n].box);
+        var prev = state[applied[n].key];
+        var tries = 1;
+        if (prev && prev.prefSig === prefSig) {
+            tries = (prev.tries || 0) + 1;
+        }
         state[applied[n].key] = {
             mode: "managed",
-            signature: ffdSignature(info)
+            signature: ffdSignature(info),
+            tries: tries,
+            prefSig: prefSig,
+            appliedAt: new Date().getTime()
         };
     }
     if (applied.length) {
@@ -801,7 +814,25 @@ function ffdScan() {
                     }
                     continue;
                 }
-                if (record.mode !== "managed") {
+                if (record.mode === "ignore") {
+                    continue;
+                }
+                // InDesign creates the field as Minion Pro, and on a faster Mac it
+                // often writes that default again after we set the preference.
+                // A return to Minion Pro in the next few seconds is that reset.
+                // A later change to Minion Pro is a Buttons and Forms edit.
+                if (ffdIsFactory(info, prefs) && !ffdSame(info, prefs)) {
+                    var prefSig = ffdPrefSig(prefs);
+                    var samePref = record.prefSig === prefSig;
+                    var tries = samePref ? (record.tries || 0) : 0;
+                    var appliedAt = samePref ? (record.appliedAt || 0) : 0;
+                    var age = new Date().getTime() - appliedAt;
+                    if (fontOk && tries < 5 && appliedAt && age >= 700 && age < 4000) {
+                        jobs.push({ key: key, box: box });
+                    } else if (signature !== record.signature && age >= 4000) {
+                        record.mode = "overridden";
+                        record.signature = signature;
+                    }
                     continue;
                 }
                 if (signature !== record.signature) {
@@ -809,7 +840,7 @@ function ffdScan() {
                     record.signature = signature;
                     continue;
                 }
-                if (fontOk && !ffdSame(info, prefs)) {
+                if (record.mode === "managed" && fontOk && !ffdSame(info, prefs)) {
                     jobs.push({ key: key, box: box });
                 }
             }
@@ -838,6 +869,7 @@ function ffdStopWatcher() {
     } catch (e) {}
     if ($.global.ffdOnEvent) {
         try { app.removeEventListener("afterSelectionChanged", $.global.ffdOnEvent); } catch (e1) {}
+        try { app.removeEventListener("afterSelectionAttributeChanged", $.global.ffdOnEvent); } catch (e4) {}
         try { app.removeEventListener("afterOpen", $.global.ffdOnEvent); } catch (e2) {}
         try { app.removeEventListener("afterNew", $.global.ffdOnEvent); } catch (e3) {}
     }
@@ -864,6 +896,7 @@ function ffdStartWatcher() {
         $.global.ffdLastError = e.message || String(e);
     }
     try { app.addEventListener("afterSelectionChanged", $.global.ffdOnEvent); } catch (e2) {}
+    try { app.addEventListener("afterSelectionAttributeChanged", $.global.ffdOnEvent); } catch (e5) {}
     try { app.addEventListener("afterOpen", $.global.ffdOnEvent); } catch (e3) {}
     try { app.addEventListener("afterNew", $.global.ffdOnEvent); } catch (e4) {}
     $.global.ffdWatching = true;
@@ -1311,7 +1344,9 @@ function ffdDescribeSelection() {
     }
 }
 
-if (!$.global.ffdEngineLoaded) {
-    ffdBoot();
+var FFD_ENGINE_VERSION = 3;
+if ($.global.ffdEngineVersion !== FFD_ENGINE_VERSION) {
+    $.global.ffdEngineVersion = FFD_ENGINE_VERSION;
     $.global.ffdEngineLoaded = true;
+    ffdBoot();
 }

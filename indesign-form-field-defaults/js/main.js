@@ -287,7 +287,7 @@
         if (!booted || callInFlight) {
             return;
         }
-        runInDesign('ffdDescribeSelection()', function (response) {
+        runInDesign('ffdScan(); ffdDescribeSelection()', function (response) {
             if (response.mock || !response.success) {
                 return;
             }

@@ -1,0 +1,252 @@
+:root {
+    --bg-dark: #2d2d2d;
+    --bg-medium: #3c3c3c;
+    --bg-light: #4a4a4a;
+    --text-primary: #e8e8e8;
+    --text-secondary: #a3a3a3;
+    --accent: #4a9eff;
+    --accent-hover: #6bb3ff;
+    --success: #4caf50;
+    --error: #f44336;
+    --border: #555555;
+    --radius: 4px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", "Adobe Clean", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 14px;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 100%;
+}
+
+header {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 2px;
+}
+
+header .subtitle {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle input {
+    margin-top: 2px;
+}
+
+.watch-state {
+    margin: 6px 0 14px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    min-height: 16px;
+}
+
+.watch-state.on {
+    color: var(--success);
+}
+
+section {
+    margin-bottom: 14px;
+}
+
+.input-group {
+    margin-bottom: 12px;
+}
+
+.input-group label,
+.size-row .input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+    width: 100%;
+    padding: 7px 8px;
+    background-color: var(--bg-medium);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+select[size] {
+    padding: 0;
+    overflow: auto;
+}
+
+select[size] option {
+    padding: 4px 8px;
+}
+
+.size-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.size-row .input-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 8px;
+    color: var(--text-primary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.note {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.readout {
+    background-color: var(--bg-medium);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    margin-bottom: 14px;
+    color: var(--text-primary);
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.btn.primary {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.btn.primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.btn.secondary {
+    background-color: var(--bg-medium);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.btn.secondary:hover:not(:disabled) {
+    background-color: var(--bg-light);
+}
+
+.advanced {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.advanced summary {
+    cursor: pointer;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.advanced p {
+    margin-bottom: 8px;
+}
+
+.advanced strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.status-message {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    font-size: 11px;
+    text-align: center;
+    display: none;
+}
+
+.status-message.success {
+    display: block;
+    background-color: rgba(76, 175, 80, 0.15);
+    border: 1px solid var(--success);
+    color: var(--success);
+}
+
+.status-message.error {
+    display: block;
+    background-color: rgba(244, 67, 54, 0.15);
+    border: 1px solid var(--error);
+    color: var(--error);
+}
+
+body.light-theme {
+    --bg-dark: #f0f0f0;
+    --bg-medium: #ffffff;
+    --bg-light: #e4e4e4;
+    --text-primary: #222222;
+    --text-secondary: #555555;
+    --border: #cccccc;
+}

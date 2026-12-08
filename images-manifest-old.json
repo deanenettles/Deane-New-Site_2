@@ -1,0 +1,585 @@
+{
+  "generated": "2026-09-17T11:24:04.628Z",
+  "totalImages": 55,
+  "titlesFromMetadata": 35,
+  "titlesFromFilename": 20,
+  "mobileVersions": 27,
+  "categories": [
+    {
+      "id": "ads",
+      "name": "Advertising"
+    },
+    {
+      "id": "pubs",
+      "name": "Publications"
+    },
+    {
+      "id": "design",
+      "name": "Design"
+    },
+    {
+      "id": "fonts",
+      "name": "Fonts"
+    },
+    {
+      "id": "illust",
+      "name": "Illustration"
+    },
+    {
+      "id": "logos",
+      "name": "Logo Design"
+    }
+  ],
+  "images": [
+    {
+      "src": "images/ads/AAOSAds.jpg",
+      "srcMobile": "images-mobile/ads/AAOSAds.jpg",
+      "filename": "AAOSAds.jpg",
+      "title": "AAOSAds",
+      "titleSource": "filename",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/ads/BetsyFisherRiseShine.jpg",
+      "srcMobile": "images-mobile/ads/BetsyFisherRiseShine.jpg",
+      "filename": "BetsyFisherRiseShine.jpg",
+      "title": "Betsy Fisher bus shelter; shoe shot without foot so foot was illustrated.",
+      "titleSource": "metadata",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/ads/BetsyFlowerShoes.jpg",
+      "srcMobile": null,
+      "filename": "BetsyFlowerShoes.jpg",
+      "title": "Bus shelter for Betsy Fisher featuring shoes. Art direction of photo shoot was based on broach with shoes picked to match.",
+      "titleSource": "metadata",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/ads/certiPUR_ads.jpg",
+      "srcMobile": "images-mobile/ads/certiPUR_ads.jpg",
+      "filename": "certiPUR_ads.jpg",
+      "title": "Brochure, ads and social media promoting non-profit CertiPUR-US flexible poluyurethane foam certification.",
+      "titleSource": "metadata",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/ads/meydenbauer.jpg",
+      "srcMobile": "images-mobile/ads/meydenbauer.jpg",
+      "filename": "meydenbauer.jpg",
+      "title": "Ad campaign for Meydenbauer Convention Center in suburbs outside Seattle, WA.",
+      "titleSource": "metadata",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/ads/WAS_car_wrap.gif",
+      "srcMobile": "images-mobile/ads/WAS_car_wrap.gif",
+      "filename": "WAS_car_wrap.gif",
+      "title": "WAS Car Wrap",
+      "titleSource": "filename",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".gif"
+    },
+    {
+      "src": "images/ads/WASAutoShow.jpg",
+      "srcMobile": "images-mobile/ads/WASAutoShow.jpg",
+      "filename": "WASAutoShow.jpg",
+      "title": "Brochure, ad and social media campaign for Washington Auto Show.",
+      "titleSource": "metadata",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/ads/WETA_FM.jpg",
+      "srcMobile": "images-mobile/ads/WETA_FM.jpg",
+      "filename": "WETA_FM.jpg",
+      "title": "WETA FM",
+      "titleSource": "filename",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/ads/Whole_World's_Against_You.jpg",
+      "srcMobile": "images-mobile/ads/Whole_World's_Against_You.jpg",
+      "filename": "Whole_World's_Against_You.jpg",
+      "title": "Whole World'S Against You",
+      "titleSource": "filename",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/ads/you-can-swim-right.jpg",
+      "srcMobile": "images-mobile/ads/you-can-swim-right.jpg",
+      "filename": "you-can-swim-right.jpg",
+      "title": "Sketch for experimental mental health ad.",
+      "titleSource": "metadata",
+      "category": "ads",
+      "categoryName": "Advertising",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/pubs/AS77_Cover1NEW.jpg",
+      "srcMobile": "images-mobile/pubs/AS77_Cover1NEW.jpg",
+      "filename": "AS77_Cover1NEW.jpg",
+      "title": "American Style Fall Arts Preview cover art direction",
+      "titleSource": "metadata",
+      "category": "pubs",
+      "categoryName": "Publications",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/pubs/AS78_Pg66-67.jpg",
+      "srcMobile": "images-mobile/pubs/AS78_Pg66-67.jpg",
+      "filename": "AS78_Pg66-67.jpg",
+      "title": "American Style article art direction, All Creatures Great & Small article",
+      "titleSource": "metadata",
+      "category": "pubs",
+      "categoryName": "Publications",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/pubs/photomedia_covers.jpg",
+      "srcMobile": "images-mobile/pubs/photomedia_covers.jpg",
+      "filename": "photomedia_covers.jpg",
+      "title": "Photomedia Covers",
+      "titleSource": "filename",
+      "category": "pubs",
+      "categoryName": "Publications",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/pubs/photomedia_inHarmsWay.jpg",
+      "srcMobile": "images-mobile/pubs/photomedia_inHarmsWay.jpg",
+      "filename": "photomedia_inHarmsWay.jpg",
+      "title": "Spread on photojournalism for PhotoMedia",
+      "titleSource": "metadata",
+      "category": "pubs",
+      "categoryName": "Publications",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/pubs/ReneeRussoSpread.jpg",
+      "srcMobile": "images-mobile/pubs/ReneeRussoSpread.jpg",
+      "filename": "ReneeRussoSpread.jpg",
+      "title": "Greg Gorman spread from PhotoMedia magazine",
+      "titleSource": "metadata",
+      "category": "pubs",
+      "categoryName": "Publications",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/pubs/Safari.jpg",
+      "srcMobile": "images-mobile/pubs/Safari.jpg",
+      "filename": "Safari.jpg",
+      "title": "PhotoMedia spread design",
+      "titleSource": "metadata",
+      "category": "pubs",
+      "categoryName": "Publications",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/design/ATP-Sales-Packet-DR3-1v32.gif",
+      "srcMobile": "images-mobile/design/ATP-Sales-Packet-DR3-1v32.gif",
+      "filename": "ATP-Sales-Packet-DR3-1v32.gif",
+      "title": "ATP Sales Packet DR3 1",
+      "titleSource": "filename",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".gif"
+    },
+    {
+      "src": "images/design/BrochArtToDineFor.jpg",
+      "srcMobile": null,
+      "filename": "BrochArtToDineFor.jpg",
+      "title": "Creative Alliance \"Art to Dine For\" booklet, outlining dining events in Baltimore. Design and illustration.",
+      "titleSource": "metadata",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/design/buffjam.jpg",
+      "srcMobile": null,
+      "filename": "buffjam.jpg",
+      "title": "Poster with linolium-cut illustration",
+      "titleSource": "metadata",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/design/Dancing_Til_Dusk_2024Website.png",
+      "srcMobile": null,
+      "filename": "Dancing_Til_Dusk_2024Website.png",
+      "title": "Dancing Til Dusk 2024Website",
+      "titleSource": "filename",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".png"
+    },
+    {
+      "src": "images/design/DTD_Poster_2023.jpg",
+      "srcMobile": null,
+      "filename": "DTD_Poster_2023.jpg",
+      "title": "Poster for Dancing Til Dusk, dance instruction and dances in the summer in downtown Seattle parks, now in its  18th year. (2025)",
+      "titleSource": "metadata",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/design/FMCS.gif",
+      "srcMobile": "images-mobile/design/FMCS.gif",
+      "filename": "FMCS.gif",
+      "title": "FMCS",
+      "titleSource": "filename",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".gif"
+    },
+    {
+      "src": "images/design/HolesPoster.jpg",
+      "srcMobile": null,
+      "filename": "HolesPoster.jpg",
+      "title": "HolesPoster",
+      "titleSource": "filename",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/design/MobilityPoster.jpg",
+      "srcMobile": null,
+      "filename": "MobilityPoster.jpg",
+      "title": "Poster for Innovation in Mobility Public Policy Summit",
+      "titleSource": "metadata",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/design/NatGeoChina.jpg",
+      "srcMobile": null,
+      "filename": "NatGeoChina.jpg",
+      "title": "Magazine sales brochure for Terra Cotta Warriors exhibit",
+      "titleSource": "metadata",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/design/PolishEmbassyBanner.jpg",
+      "srcMobile": null,
+      "filename": "PolishEmbassyBanner.jpg",
+      "title": "Stand-up banner for use by the Polish Embassy at exhibits, events and presentations.",
+      "titleSource": "metadata",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/design/TTGPocketFolder.jpg",
+      "srcMobile": null,
+      "filename": "TTGPocketFolder.jpg",
+      "title": "Pocket folder and inserts for Technology Trends Group, a technology installation company in Washington, DC",
+      "titleSource": "metadata",
+      "category": "design",
+      "categoryName": "Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/fonts/cassandre.jpg",
+      "srcMobile": "images-mobile/fonts/cassandre.jpg",
+      "filename": "cassandre.jpg",
+      "title": "Cassandre",
+      "titleSource": "filename",
+      "category": "fonts",
+      "categoryName": "Fonts",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/fonts/curlyfont.jpg",
+      "srcMobile": "images-mobile/fonts/curlyfont.jpg",
+      "filename": "curlyfont.jpg",
+      "title": "Curlyfont",
+      "titleSource": "filename",
+      "category": "fonts",
+      "categoryName": "Fonts",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/fonts/fire.jpg",
+      "srcMobile": "images-mobile/fonts/fire.jpg",
+      "filename": "fire.jpg",
+      "title": "Fire",
+      "titleSource": "filename",
+      "category": "fonts",
+      "categoryName": "Fonts",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/fonts/gridfont3.jpg",
+      "srcMobile": "images-mobile/fonts/gridfont3.jpg",
+      "filename": "gridfont3.jpg",
+      "title": "Gridfont3",
+      "titleSource": "filename",
+      "category": "fonts",
+      "categoryName": "Fonts",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/fonts/relax.jpg",
+      "srcMobile": "images-mobile/fonts/relax.jpg",
+      "filename": "relax.jpg",
+      "title": "Relax font lowercase",
+      "titleSource": "metadata",
+      "category": "fonts",
+      "categoryName": "Fonts",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/fonts/Rosalitax1200.jpg",
+      "srcMobile": null,
+      "filename": "Rosalitax1200.jpg",
+      "title": "Rosalita font, caps + lowercase + glyphs for European languages",
+      "titleSource": "metadata",
+      "category": "fonts",
+      "categoryName": "Fonts",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/fonts/spice.jpg",
+      "srcMobile": "images-mobile/fonts/spice.jpg",
+      "filename": "spice.jpg",
+      "title": "Spice",
+      "titleSource": "filename",
+      "category": "fonts",
+      "categoryName": "Fonts",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/fonts/wider.jpg",
+      "srcMobile": "images-mobile/fonts/wider.jpg",
+      "filename": "wider.jpg",
+      "title": "Wider",
+      "titleSource": "filename",
+      "category": "fonts",
+      "categoryName": "Fonts",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/Another-Bike-Poster.jpg",
+      "srcMobile": null,
+      "filename": "Another-Bike-Poster.jpg",
+      "title": "Concept poster for Sea Gull Century bike ride",
+      "titleSource": "metadata",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/AprilGreiman.jpg",
+      "srcMobile": null,
+      "filename": "AprilGreiman.jpg",
+      "title": "AprilGreiman",
+      "titleSource": "filename",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/Back-to-Future-Banner.jpg",
+      "srcMobile": null,
+      "filename": "Back-to-Future-Banner.jpg",
+      "title": "Back To Future Banner",
+      "titleSource": "filename",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/diversityposter.jpg",
+      "srcMobile": "images-mobile/illust/diversityposter.jpg",
+      "filename": "diversityposter.jpg",
+      "title": "Diversityposter",
+      "titleSource": "filename",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/eagle.jpg",
+      "srcMobile": null,
+      "filename": "eagle.jpg",
+      "title": "Variations on a bald eagle",
+      "titleSource": "metadata",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/house.jpg",
+      "srcMobile": null,
+      "filename": "house.jpg",
+      "title": "Editorial illustration, planting fruit trees in the city",
+      "titleSource": "metadata",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/Mask.jpg",
+      "srcMobile": null,
+      "filename": "Mask.jpg",
+      "title": "Mardi Gras mask illustration",
+      "titleSource": "metadata",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/owl.jpg",
+      "srcMobile": null,
+      "filename": "owl.jpg",
+      "title": "Owl icon illustration",
+      "titleSource": "metadata",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/R&Rposters.jpg",
+      "srcMobile": null,
+      "filename": "R&Rposters.jpg",
+      "title": "Illustration concepts for Rhythm & Roots Festival posters",
+      "titleSource": "metadata",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/illust/StopThinkConnect.jpg",
+      "srcMobile": null,
+      "filename": "StopThinkConnect.jpg",
+      "title": "Think before you click poster",
+      "titleSource": "metadata",
+      "category": "illust",
+      "categoryName": "Illustration",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/logos/Acculyte-Logo.jpg",
+      "srcMobile": null,
+      "filename": "Acculyte-Logo.jpg",
+      "title": "Acculyte energy efficient electronics lighting logo. They built electronic ballasts for flourescent lighting.",
+      "titleSource": "metadata",
+      "category": "logos",
+      "categoryName": "Logo Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/logos/adaptivemethods.jpg",
+      "srcMobile": null,
+      "filename": "adaptivemethods.jpg",
+      "title": "Adaptive Methods logo, engineering firm that adapts consumer electronics for Defense uses",
+      "titleSource": "metadata",
+      "category": "logos",
+      "categoryName": "Logo Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/logos/aspice_restaurant.jpg",
+      "srcMobile": null,
+      "filename": "aspice_restaurant.jpg",
+      "title": "aspice restaurant proposal using custom font",
+      "titleSource": "metadata",
+      "category": "logos",
+      "categoryName": "Logo Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/logos/BEAFest.jpg",
+      "srcMobile": null,
+      "filename": "BEAFest.jpg",
+      "title": "Logo for the Broadcast Education Association Festival of the Media Arts",
+      "titleSource": "metadata",
+      "category": "logos",
+      "categoryName": "Logo Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/logos/Creative-Coffeehouse.jpg",
+      "srcMobile": "images-mobile/logos/Creative-Coffeehouse.jpg",
+      "filename": "Creative-Coffeehouse.jpg",
+      "title": "Creative Coffeehouse logo design and merch",
+      "titleSource": "metadata",
+      "category": "logos",
+      "categoryName": "Logo Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/logos/igym.gif",
+      "srcMobile": "images-mobile/logos/igym.gif",
+      "filename": "igym.gif",
+      "title": "Igym",
+      "titleSource": "filename",
+      "category": "logos",
+      "categoryName": "Logo Design",
+      "extension": ".gif"
+    },
+    {
+      "src": "images/logos/iReserve.jpg",
+      "srcMobile": null,
+      "filename": "iReserve.jpg",
+      "title": "Logo for iReserve, the TSA seat reservation system for a proposed hoteling office concept",
+      "titleSource": "metadata",
+      "category": "logos",
+      "categoryName": "Logo Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/logos/RhythmRootsLogo.jpg",
+      "srcMobile": null,
+      "filename": "RhythmRootsLogo.jpg",
+      "title": "Logo for Rhythm & Roots, a roots music festival in Charlestown, Rhode Island every Labor Day weekend",
+      "titleSource": "metadata",
+      "category": "logos",
+      "categoryName": "Logo Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/logos/SHaW-CENTER-7_2024-Bag.jpg",
+      "srcMobile": null,
+      "filename": "SHaW-CENTER-7_2024-Bag.jpg",
+      "title": "Logo concept for student health and wellness center",
+      "titleSource": "metadata",
+      "category": "logos",
+      "categoryName": "Logo Design",
+      "extension": ".jpg"
+    },
+    {
+      "src": "images/nettle.svg",
+      "srcMobile": null,
+      "filename": "nettle.svg",
+      "title": "Nettle",
+      "titleSource": "filename",
+      "category": null,
+      "categoryName": "Uncategorized",
+      "extension": ".svg"
+    }
+  ]
+}

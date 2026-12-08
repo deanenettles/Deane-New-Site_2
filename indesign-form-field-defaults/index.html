@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Form Field Type</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Form Field Type</h1>
+            <p class="subtitle">Default font for PDF form text fields</p>
+        </header>
+
+        <label class="toggle" for="enabled">
+            <input type="checkbox" id="enabled">
+            <span>Apply this font to new text fields</span>
+        </label>
+        <p id="watchState" class="watch-state">Connecting to InDesign…</p>
+
+        <section class="controls">
+            <div class="input-group">
+                <label for="fontFilter">Font</label>
+                <input type="text" id="fontFilter" placeholder="Search fonts" autocomplete="off">
+                <select id="fontFamily" size="5" aria-label="Font family"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="fontStyle">Style</label>
+                <select id="fontStyle"></select>
+            </div>
+
+            <div class="size-row">
+                <div class="input-group">
+                    <label for="fontSize">Size (pt)</label>
+                    <input type="number" id="fontSize" value="10" min="1" max="1296" step="0.5">
+                </div>
+                <label class="check" for="sizeAuto">
+                    <input type="checkbox" id="sizeAuto">
+                    <span>Auto</span>
+                </label>
+            </div>
+        </section>
+
+        <p class="note">
+            New Buttons and Forms text fields use this font and size.
+            After a field is created, change it in the Buttons and Forms panel —
+            that choice stays, and this default will not replace it.
+        </p>
+
+        <section class="readout" id="selectionReadout">No text field selected.</section>
+
+        <section class="actions">
+            <button id="captureBtn" class="btn secondary" type="button">Use selected field as the default</button>
+            <button id="applySelectedBtn" class="btn primary" type="button">Apply default to selected fields</button>
+            <button id="applyFactoryBtn" class="btn secondary" type="button">Apply default to untouched fields</button>
+        </section>
+
+        <details class="advanced">
+            <summary>If brand-new fields keep the wrong font</summary>
+            <p>
+                InDesign creates every text field as <strong id="factoryLabel">Minion Pro Regular 12 pt</strong>.
+                This extension replaces that. If a field you just made shows a different font and you have not edited it,
+                select it and learn that built-in default.
+            </p>
+            <button id="learnBtn" class="btn secondary" type="button">Learn built-in default from selection</button>
+        </details>
+
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <script src="js/CSInterface.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

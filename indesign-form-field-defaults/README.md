@@ -18,7 +18,7 @@ The extension is unsigned, so InDesign will load it only with PlayerDebugMode on
 
 macOS:
 
-```bash
+```zsh
 defaults write com.adobe.CSXS.11 PlayerDebugMode 1
 defaults write com.adobe.CSXS.12 PlayerDebugMode 1
 ```
@@ -27,7 +27,7 @@ CEP 11 is InDesign 2023–2024. CEP 12 is InDesign 2025–2027.
 
 Copy or symlink the folder into the CEP extensions directory:
 
-```bash
+```zsh
 ln -sfn "/Users/deanenettles/Documents/GitHub/Deane-New-Site_2/indesign-form-field-defaults" \
   "$HOME/Library/Application Support/Adobe/CEP/extensions/com.deane.formfielddefaults"
 ```

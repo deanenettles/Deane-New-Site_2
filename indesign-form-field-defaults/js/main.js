@@ -180,6 +180,35 @@
         loadingForm = false;
     }
 
+    function loadFamilyPages(offset, done) {
+        runInDesign('ffdListFamilyPage(' + offset + ')', function (response) {
+            if (response.mock) {
+                done();
+                return;
+            }
+            if (!response.success) {
+                showStatus(response.message || 'Could not read the font list.', 'error');
+                done();
+                return;
+            }
+            var batch = response.families || [];
+            var i;
+            for (i = 0; i < batch.length; i++) {
+                if (families.indexOf(batch[i]) === -1) {
+                    families.push(batch[i]);
+                }
+            }
+            if (!response.done && response.next !== offset) {
+                if (response.total) {
+                    els.fontFilter.placeholder = 'Loading fonts… ' + families.length + ' of ' + response.total;
+                }
+                loadFamilyPages(response.next, done);
+                return;
+            }
+            done();
+        });
+    }
+
     function loadStyles(family, selectedStyle, done) {
         runInDesign('ffdListStyles(' + JSON.stringify(family) + ')', function (response) {
             if (response.mock) {
@@ -333,14 +362,16 @@
                 showStatus(state.message || 'Could not load Form Field Type.', 'error');
                 return;
             }
-            runInDesign('ffdListFamilies()', function (listed) {
-                if (!listed.success) {
-                    showStatus(listed.message || 'Could not read the font list.', 'error');
-                    families = [];
-                } else {
-                    families = listed.families || [];
-                }
+            families = [];
+            els.fontFilter.placeholder = 'Loading fonts…';
+            loadFamilyPages(0, function () {
                 var prefs = state.prefs;
+                if (families.length) {
+                    els.fontFilter.placeholder = 'Search ' + families.length + ' fonts';
+                } else {
+                    els.fontFilter.placeholder = 'Search fonts';
+                    showStatus('InDesign did not return a font list.', 'error');
+                }
                 applyPrefsToForm(prefs);
                 loadStyles(prefs.fontFamily, prefs.fontStyle, function () {
                     booted = true;

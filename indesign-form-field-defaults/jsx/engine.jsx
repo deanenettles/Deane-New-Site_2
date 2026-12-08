@@ -34,7 +34,7 @@ function ffdJsonEscape(text) {
             out += "\\r";
         } else if (ch === "\t") {
             out += "\\t";
-        } else if (code < 32) {
+        } else if (code < 32 || code > 126) {
             var hex = code.toString(16);
             while (hex.length < 4) {
                 hex = "0" + hex;
@@ -931,43 +931,65 @@ function ffdSortStyles(list) {
     return list;
 }
 
-function ffdBuildCatalog() {
-    if ($.global.ffdCatalog) {
-        return $.global.ffdCatalog;
+function ffdAddCatalogFace(stylesByFamily, families, family, style) {
+    if (!family) {
+        return;
     }
+    if (!stylesByFamily[family]) {
+        stylesByFamily[family] = [];
+        families.push(family);
+    }
+    var face = style || "Regular";
+    var list = stylesByFamily[family];
+    var index;
+    for (index = 0; index < list.length; index++) {
+        if (list[index] === face) {
+            return;
+        }
+    }
+    list.push(face);
+}
+
+function ffdCatalogFromPairs(familyNames, styleNames) {
     var stylesByFamily = {};
     var families = [];
+    if (!familyNames || !familyNames.length) {
+        return { families: families, styles: stylesByFamily };
+    }
+    var count = familyNames.length;
+    var index;
+    for (index = 0; index < count; index++) {
+        try {
+            ffdAddCatalogFace(stylesByFamily, families, String(familyNames[index]), String(styleNames[index] || "Regular"));
+        } catch (ignore) {}
+    }
+    return { families: families, styles: stylesByFamily };
+}
+
+function ffdCatalogFromFonts() {
+    var stylesByFamily = {};
+    var families = [];
+    var fonts = app.fonts;
+    var count = 0;
     try {
-        var familyNames = app.fonts.everyItem().fontFamily;
-        var styleNames = app.fonts.everyItem().fontStyleName;
-        var statuses = app.fonts.everyItem().status;
-        var i;
-        for (i = 0; i < familyNames.length; i++) {
-            if (statuses[i] === FontStatus.NOT_AVAILABLE) {
-                continue;
-            }
-            var family = String(familyNames[i]);
-            var style = String(styleNames[i]);
-            if (!stylesByFamily[family]) {
-                stylesByFamily[family] = [];
-                families.push(family);
-            }
-            var list = stylesByFamily[family];
-            var exists = false;
-            var s;
-            for (s = 0; s < list.length; s++) {
-                if (list[s] === style) {
-                    exists = true;
-                    break;
-                }
-            }
-            if (!exists) {
-                list.push(style);
-            }
-        }
+        count = fonts.length;
     } catch (e) {
         $.global.ffdLastError = e.message || String(e);
+        return { families: families, styles: stylesByFamily };
     }
+    var index;
+    for (index = 0; index < count; index++) {
+        try {
+            var font = fonts[index];
+            ffdAddCatalogFace(stylesByFamily, families, String(font.fontFamily), String(font.fontStyleName));
+        } catch (ignore) {}
+    }
+    return { families: families, styles: stylesByFamily };
+}
+
+function ffdFinishCatalog(collected) {
+    var families = collected.families;
+    var stylesByFamily = collected.styles;
     families.sort(function (a, b) {
         var al = a.toLowerCase();
         var bl = b.toLowerCase();
@@ -985,16 +1007,67 @@ function ffdBuildCatalog() {
             ffdSortStyles(stylesByFamily[name]);
         }
     }
-    $.global.ffdCatalog = { families: families, styles: stylesByFamily };
+    $.global.ffdCatalog = {
+        version: 2,
+        families: families,
+        styles: stylesByFamily
+    };
     return $.global.ffdCatalog;
 }
 
-function ffdListFamilies() {
-    try {
-        return ffdResult({ success: true, families: ffdBuildCatalog().families });
-    } catch (e) {
-        return ffdResult({ success: false, message: e.message || String(e), families: [] });
+function ffdBuildCatalog() {
+    if ($.global.ffdCatalog && $.global.ffdCatalog.version === 2 && $.global.ffdCatalog.families && $.global.ffdCatalog.families.length > 1) {
+        return $.global.ffdCatalog;
     }
+    var collected = { families: [], styles: {} };
+    try {
+        var familyNames = app.fonts.everyItem().fontFamily;
+        var styleNames = app.fonts.everyItem().fontStyleName;
+        if (!(familyNames instanceof Array)) {
+            throw new Error("InDesign did not return the font list as a list.");
+        }
+        collected = ffdCatalogFromPairs(familyNames, styleNames);
+    } catch (e) {
+        $.global.ffdLastError = e.message || String(e);
+        collected = { families: [], styles: {} };
+    }
+    if (collected.families.length < 2) {
+        var scanned = ffdCatalogFromFonts();
+        if (scanned.families.length > collected.families.length) {
+            collected = scanned;
+        }
+    }
+    return ffdFinishCatalog(collected);
+}
+
+function ffdListFamilyPage(offset) {
+    try {
+        var catalog = ffdBuildCatalog();
+        var start = Number(offset);
+        if (isNaN(start) || start < 0) {
+            start = 0;
+        }
+        var pageSize = 40;
+        var slice = [];
+        var index = start;
+        while (index < catalog.families.length && slice.length < pageSize) {
+            slice.push(catalog.families[index]);
+            index++;
+        }
+        return ffdResult({
+            success: true,
+            families: slice,
+            next: index,
+            total: catalog.families.length,
+            done: index >= catalog.families.length
+        });
+    } catch (e) {
+        return ffdResult({ success: false, message: e.message || String(e), families: [], done: true, total: 0 });
+    }
+}
+
+function ffdListFamilies() {
+    return ffdListFamilyPage(0);
 }
 
 function ffdListStyles(family) {
